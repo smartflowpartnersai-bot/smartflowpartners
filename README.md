@@ -49,3 +49,4 @@ Testy V5: Chromium na podglądzie osadzonym: wczytanie filmu 36,5 s, pobieranie 
 
 ## V6.1
 Usunięto przycisk pobierania HTML (historyczny opis V5 powyżej nie dotyczy V6.1). Demo online nadal publiczne. Przycisk zapytania uzupełnia formularz; wysyłka nadal mailto.
+Cloudflare deployment - Release V6.1
