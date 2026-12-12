@@ -1,0 +1,12 @@
+{
+  "domain": "https://smartflowpartners.ai",
+  "email": "smartflowpartnersai@gmail.com",
+  "defaultLanguage": "pl",
+  "defaultCurrency": "PLN",
+  "currencies": [
+    "PLN",
+    "EUR",
+    "USD"
+  ],
+  "products": []
+}
