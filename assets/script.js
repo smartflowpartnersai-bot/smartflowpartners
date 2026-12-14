@@ -31,14 +31,126 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGvqB7gf40UJycoK";
+
+async function sendLead(payload, button, message) {
+  if (button.disabled) return;
+
+  button.disabled = true;
+  message.textContent = "Weryfikacja bezpieczeństwa...";
+  message.style.color = "var(--primary)";
+
+  const container = document.createElement("div");
+  container.style.margin = "12px 0";
+  button.before(container);
+
+  let widgetId;
+  let timeout;
+
+  try {
+    if (!window.turnstile) {
+      throw new Error("Nie udało się załadować zabezpieczenia.");
+    }
+
+    const token = await new Promise((resolve, reject) => {
+      timeout = setTimeout(() => {
+        reject(new Error("Upłynął czas weryfikacji."));
+      }, 120000);
+
+      widgetId = window.turnstile.render(container, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: "lead_submit",
+        theme: "auto",
+        size: "flexible",
+        callback: resolve,
+        "error-callback": () => {
+          reject(new Error("Błąd weryfikacji bezpieczeństwa."));
+        },
+        "expired-callback": () => {
+          reject(new Error("Weryfikacja wygasła."));
+        }
+      });
+    });
+
+    clearTimeout(timeout);
+    message.textContent = "Wysyłanie zgłoszenia...";
+
+    const response = await fetch("/api/leads", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ...payload,
+        turnstileToken: token
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error("Nie udało się wysłać zgłoszenia.");
+    }
+
+    message.textContent =
+      "Dziękujemy! Twoje zgłoszenie zostało przyjęte.";
+    message.style.color = "#26804a";
+
+    return true;
+
+  } catch (error) {
+    message.textContent =
+      error.message + " Spróbuj ponownie.";
+    message.style.color = "#b34b4b";
+
+    return false;
+
+  } finally {
+    clearTimeout(timeout);
+
+    if (widgetId !== undefined) {
+      window.turnstile.remove(widgetId);
+    }
+
+    container.remove();
+    button.disabled = false;
+  }
+}
+
+
 const form = document.getElementById("contactForm");
-form.addEventListener("submit", event => {
+
+form.addEventListener("submit", async event => {
   event.preventDefault();
+
   if (!form.reportValidity()) return;
+
   const fd = new FormData(form);
-  const lines = [t('mail.name')+': '+fd.get('name'), t('mail.email')+': '+fd.get('email'), t('mail.company')+': '+fd.get('company'), t('mail.service')+': '+form.elements.service.selectedOptions[0].textContent, '', fd.get('message')];
-  window.location.href = `mailto:${config.email}?subject=${encodeURIComponent(t('mail.contactSubject'))}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+  const payload = {
+    name: String(fd.get("name") || "").trim(),
+    email: String(fd.get("email") || "").trim(),
+    company: String(fd.get("company") || "").trim(),
+    companyType: "",
+    mainProblem: form.elements.service
+      .selectedOptions[0].textContent.trim(),
+    frequency: "",
+    goal: "",
+    problemDetails: String(fd.get("message") || "").trim(),
+    recommendation: "",
+    consent: form.elements.consent.checked,
+    source: "Formularz kontaktowy"
+  };
+
+  const success = await sendLead(
+    payload,
+    form.querySelector('button[type="submit"]'),
+    document.getElementById("formNote")
+  );
+
+  if (success) form.reset();
 });
+
 
 // =========================
 // Asystent Usprawnień
@@ -225,30 +337,56 @@ wizardBack.addEventListener("click", () => {
 
 
 
-document.getElementById("resultSubmit").addEventListener("click", () => {
-  const name = getWizardValue("leadName").trim();
-  const email = getWizardValue("leadEmail").trim();
-  const consent = solutionWizard.elements["leadConsent"].checked;
-  const message = document.getElementById("resultMessage");
 
-  if (!name || !email || !solutionWizard.elements.leadEmail.checkValidity() || !consent) {
-    message.textContent = t('js.025');
-    message.style.color = "#b34b4b";
-    return;
-  }
+document.getElementById("resultSubmit")
+  .addEventListener("click", async () => {
 
-  const subject = encodeURIComponent(t('js.026'));
-  const label = name => solutionWizard.querySelector(`input[name="${name}"]:checked`)?.nextElementSibling?.querySelector('strong')?.textContent || '';
-  const body = encodeURIComponent([
-    t('mail.name')+': '+name, t('mail.email')+': '+email, t('mail.company')+': '+getWizardValue('leadCompany'), '',
-    t('mail.industry')+': '+label('companyType'), t('mail.problem')+': '+label('mainProblem'), t('mail.frequency')+': '+label('frequency'), t('mail.goal')+': '+label('goal'), '',
-    t('mail.details')+':', getWizardValue('problemDetails'), '', t('mail.recommendation')+':', document.getElementById('resultTitle').textContent
-  ].join('\n'));
+    const name = getWizardValue("leadName").trim();
+    const email = getWizardValue("leadEmail").trim();
+    const consent = solutionWizard.elements["leadConsent"].checked;
+    const message = document.getElementById("resultMessage");
+    const button = document.getElementById("resultSubmit");
 
-  message.textContent = t('js.027');
-  message.style.color = "var(--primary)";
-  window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
-});
+    if (!name || !email ||
+        !solutionWizard.elements.leadEmail.checkValidity() ||
+        !consent) {
+      message.textContent = t("js.025");
+      message.style.color = "#b34b4b";
+      return;
+    }
+
+    const label = name =>
+      solutionWizard
+        .querySelector(`input[name="${name}"]:checked`)
+        ?.nextElementSibling
+        ?.querySelector("strong")
+        ?.textContent || "";
+
+    const payload = {
+      name,
+      email,
+      company: getWizardValue("leadCompany").trim(),
+      companyType: label("companyType"),
+      mainProblem: label("mainProblem"),
+      frequency: label("frequency"),
+      goal: label("goal"),
+      problemDetails: getWizardValue("problemDetails").trim(),
+      recommendation: document.getElementById("resultTitle").textContent,
+      consent,
+      source: "Asystent Usprawnien"
+    };
+
+    const success = await sendLead(
+      payload,
+      button,
+      message
+    );
+
+    if (success) {
+      button.disabled = true;
+    }
+  });
+
 
 solutionWizard.addEventListener("submit",e=>e.preventDefault());
 showWizardStep(1);
