@@ -1,15 +1,193 @@
+
+const ALLOWED_HOST = "smartflowpartners.smartflowpartnersai.workers.dev";
+
+function json(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store"
+    }
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 1. Health Check
     if (url.pathname === "/api/health") {
-      return Response.json({
+      return json({
         status: "ok",
         service: "SmartFlowPartners API",
-        version: "6.2"
+        version: "6.3"
       });
     }
 
+    // 2. Lead API
+    if (url.pathname === "/api/leads") {
+
+      if (request.method !== "POST") {
+        return json({
+          error: "Method not allowed"
+        }, 405);
+      }
+
+      try {
+        // 3. Validate request
+        const contentType =
+          request.headers.get("Content-Type") || "";
+
+        if (!contentType.includes("application/json")) {
+          return json({
+            error: "Unsupported content type"
+          }, 415);
+        }
+
+        const raw = await request.text();
+
+        if (new TextEncoder().encode(raw).length > 16000) {
+          return json({
+            error: "Request too large"
+          }, 413);
+        }
+
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch {
+          return json({
+            error: "Invalid JSON"
+          }, 400);
+        }
+
+        if (!data || typeof data !== "object" ||
+            Array.isArray(data)) {
+          return json({
+            error: "Invalid request"
+          }, 400);
+        }
+
+        const limits = {
+          name: 150,
+          email: 254,
+          company: 200,
+          companyType: 150,
+          mainProblem: 500,
+          frequency: 100,
+          goal: 500,
+          problemDetails: 4000,
+          recommendation: 1000,
+          source: 100
+        };
+
+        const payload = {};
+
+        for (const [field, limit] of Object.entries(limits)) {
+          const value = data[field] ?? "";
+
+          if (typeof value !== "string" ||
+              value.length > limit) {
+            return json({
+              error: "Invalid field",
+              field
+            }, 400);
+          }
+
+          payload[field] = value.trim();
+        }
+
+        if (!payload.name ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ||
+            data.consent !== true) {
+          return json({
+            error: "Required fields or consent missing"
+          }, 400);
+        }
+
+        payload.consent = true;
+
+        // 4. Check server configuration
+        if (!env.TURNSTILE_SECRET_KEY ||
+            !env.MAKE_WEBHOOK_URL ||
+            !env.MAKE_API_KEY) {
+          return json({
+            error: "Service unavailable"
+          }, 503);
+        }
+
+        // 5. Verify Turnstile token
+        if (typeof data.turnstileToken !== "string" ||
+            !data.turnstileToken ||
+            data.turnstileToken.length > 2048) {
+          return json({
+            error: "Security token required"
+          }, 403);
+        }
+
+        const verification = await fetch(
+          "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              secret: env.TURNSTILE_SECRET_KEY,
+              response: data.turnstileToken
+            })
+          }
+        );
+
+        if (!verification.ok) {
+          return json({
+            error: "Security service unavailable"
+          }, 503);
+        }
+
+        const result = await verification.json();
+
+        if (!result.success ||
+            result.hostname !== ALLOWED_HOST ||
+            result.action !== "lead_submit") {
+          return json({
+            error: "Security verification failed"
+          }, 403);
+        }
+
+        // 6. Forward validated data to Make
+        const makeResponse = await fetch(
+          env.MAKE_WEBHOOK_URL,
+          {
+            method: "POST",
+            redirect: "error",
+            headers: {
+              "Content-Type": "application/json",
+              "x-make-apikey": env.MAKE_API_KEY
+            },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        if (!makeResponse.ok) {
+          return json({
+            error: "Submission failed"
+          }, 502);
+        }
+
+        // 7. Return success
+        return json({
+          success: true,
+          message: "Submission accepted"
+        }, 202);
+
+      } catch {
+        return json({
+          error: "Internal server error"
+        }, 500);
+      }
+    }
+
+    // 8. Serve existing website
     return env.ASSETS.fetch(request);
   }
 };
