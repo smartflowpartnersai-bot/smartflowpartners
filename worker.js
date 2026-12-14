@@ -31,7 +31,7 @@ export default {
           error: "Method not allowed"
         }, 405);
       }
-
+let stage = "request_validation";
       try {
         // 3. Validate request
         const contentType =
@@ -123,7 +123,7 @@ export default {
             error: "Security token required"
           }, 403);
         }
-
+stage = "turnstile_verification";
         const verification = await fetch(
           "https://challenges.cloudflare.com/turnstile/v0/siteverify",
           {
@@ -155,6 +155,7 @@ export default {
         }
 
         // 6. Forward validated data to Make
+        stage = "make_webhook";
         const makeResponse = await fetch(
           env.MAKE_WEBHOOK_URL,
           {
@@ -180,11 +181,16 @@ export default {
           message: "Submission accepted"
         }, 202);
 
-      } catch {
-        return json({
-          error: "Internal server error"
-        }, 500);
-      }
+} catch (error) {
+  console.error("SFP_LEAD_API_ERROR", {
+    stage,
+    errorType: error.name
+  });
+
+  return json({
+    error: "Internal server error"
+  }, 500);
+}
     }
 
     // 8. Serve existing website
