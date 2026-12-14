@@ -3,6 +3,14 @@
   "compatibility_date": "2026-12-12",
   "main": "./worker.js",
   "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
