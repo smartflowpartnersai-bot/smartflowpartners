@@ -181,12 +181,19 @@ stage = "turnstile_verification";
           message: "Submission accepted"
         }, 202);
 
-} catch (error) {
-  console.error("SFP_LEAD_API_ERROR", {
-    stage,
-    errorType: error.name
-  });
+} const detail = String(error.message || "");
 
+console.error("SFP_LEAD_API_ERROR", {
+    stage,
+    errorType: error.name,
+    errorReason: /invalid url|failed to parse url/i.test(detail)
+        ? "INVALID_URL"
+        : /header/i.test(detail)
+        ? "INVALID_HEADER"
+        : /redirect/i.test(detail)
+        ? "REDIRECT_ERROR"
+        : "OTHER_ERROR"
+});
   return json({
     error: "Internal server error"
   }, 500);
