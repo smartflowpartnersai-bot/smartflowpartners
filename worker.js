@@ -1,5 +1,8 @@
 
-const ALLOWED_HOST = "smartflowpartners.smartflowpartnersai.workers.dev";
+const ALLOWED_HOSTS = new Set([
+  "smartflowpartners.smartflowpartnersai.workers.dev",
+  "smartflowpartners.ai"
+]);
 
 function json(data, status = 200) {
   return Response.json(data, {
@@ -18,7 +21,7 @@ export default {
       return json({
         status: "ok",
         service: "SmartFlowPartners API",
-        version: "6.4.3"
+        version: "6.4.4"
       });
     }
 
@@ -130,7 +133,8 @@ export default {
 
       if (
         !result.success ||
-        result.hostname !== ALLOWED_HOST ||
+        !ALLOWED_HOSTS.has(result.hostname) ||
+        result.hostname !== url.hostname ||
         result.action !== "lead_submit"
       ) {
         return json({ error: "Security verification failed" }, 403);
