@@ -122,7 +122,7 @@ async function sendLead(payload, button, message) {
 
 const form = document.getElementById("contactForm");
 
-form.addEventListener("submit", async event => {
+form?.addEventListener("submit", async event => {
   event.preventDefault();
 
   if (!form.reportValidity()) return;
@@ -393,19 +393,15 @@ document.getElementById("resultSubmit")
 solutionWizard.addEventListener("submit",e=>e.preventDefault());
 showWizardStep(1);
 
-// Product inquiry: preserve existing message and let the customer edit before submission.
-document.querySelectorAll('[data-finance-inquiry]').forEach(link => link.addEventListener('click', () => {
-  const field = form.elements.message;
-  const inquiry = t('finance.inquiry');
-  if (!field.value.includes(inquiry)) field.value = field.value.trim() ? field.value + '\n\n' + inquiry : inquiry;
-  form.elements.service.value = 'other';
-}));
-
-// V6.5: prepare an inquiry; the visitor reviews and submits it via the existing secured form.
-document.querySelectorAll('[data-section-inquiry]').forEach(link => link.addEventListener('click', () => {
-  const section = link.dataset.sectionInquiry;
-  const inquiry = t(section + '.inquiry');
-  const field = form.elements.message;
-  if (!field.value.includes(inquiry)) field.value = field.value.trim() ? field.value + '\n\n' + inquiry : inquiry;
-  form.elements.service.value = section === 'academy' ? 'academy' : section.startsWith('beauty.') ? 'beauty' : 'other';
-}));
+// Only fixed, localized inquiry identifiers travel between pages; no customer data.
+const allowedInquiries = new Set(['finance','academy','beauty.essential','beauty.growth','beauty.elite','beauty.help','beauty.training','industries.commerce','industries.services','industries.logistics']);
+if (form) {
+  const match=location.hash.match(/^#inquiry=([a-z.]+)$/);
+  if(match && allowedInquiries.has(match[1])) {
+    const key=match[1];
+    const field=form.elements.message;
+    const inquiry=t(key+'.inquiry');
+    if(!field.value.includes(inquiry))field.value=field.value.trim()?field.value+'\n\n'+inquiry:inquiry;
+    form.elements.service.value=key==='academy'?'academy':key.startsWith('beauty.')?'beauty':'other';
+  }
+}

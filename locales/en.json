@@ -404,6 +404,8 @@
     "analytics.settings": "Privacy settings",
     "analytics.privacy": "Privacy policy",
     "analytics.status.accepted": "Analytics enabled.",
-    "analytics.status.rejected": "Analytics disabled."
+    "analytics.status.rejected": "Analytics disabled.",
+    "home.overview": "Explore SmartFlowPartners",
+    "home.explore": "Explore more"
   }
 }

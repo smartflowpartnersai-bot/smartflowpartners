@@ -1,0 +1,11 @@
+# SmartFlowPartners V7.0 — niezależne podstrony, odświeżona paleta
+
+- Strona główna (hero i skrót oferty) oraz 8 podstron: Produkty, Portfolio, Usługi, Branże wraz z ofertą Beauty, Academy, Jak pracujemy, O nas, Kontakt. Razem 18 stron PL/EN oraz istniejące dokumenty prawne.
+- Menu prowadzi do osobnych dokumentów; linki językowe otwierają odpowiednik tej samej strony. Używamy względnych ścieżek do index.html dla lokalnego podglądu; adresy kanoniczne i sitemap wskazują katalogi z ukośnikiem.
+- Linki z dawnych sekcji na /pl/ i /en/ (np. #finance-control) przekierowują do nowych stron także w lokalnym podglądzie, poprzez JS.
+- Rozdzielono tytuły, opisy, metadane OG, hreflang, dane strukturalne oraz uzupełniono sitemap.xml. Usługi/product schema tylko na stronach z odpowiednią treścią.
+- Przyciski zapytań dotyczących Finance Control i Beauty prowadzą do strony Kontakt z identyfikatorem zapytania w fragmencie URL, bez danych osobowych; formularz wypełnia zlokalizowaną wiadomość do edycji przez użytkownika. Zachowano Asystenta Usprawnień, demo, Payhip i numer GA4; nie zmieniono worker.js ani wrangler.jsonc, sekretów i konfiguracji Cloudflare.
+- Zamiast niemal czarnej palety: ciemny grafit śliwkowy, ciepłe złoto i kość słoniowa. Zmiana dotyczy nagłówka, hero, sekcji procesu, stopki i asystenta. Nie zmieniano logo.
+- Nie wykonano publicznego wdrożenia. Podgląd: pełny ZIP rozpakować, otworzyć OTWORZ_PODGLAD.html. Pakiet _zmiany_V6_9_2 zawiera wyłącznie zmiany względem wdrożonej V6.9.2; wgrać zawartość na v6-1 dopiero po akceptacji podglądu.
+- Testy: node build.mjs, node tests/analytics.test.cjs, node tests/multipage.test.cjs, node tests/multipage.runtime.test.cjs — zaliczone. Test przeglądarkowy (tests/multipage.browser.cjs) przygotowano, ale nie można go było uruchomić z powodu braku działającej binarki Chromium. Konieczna weryfikacja wizualna na komputerze i telefonie, działanie menu, formularzy, zgód, płatności i zmian języka po rzeczywistym wdrożeniu. Nie testowano połączeń z usługami zewnętrznymi.
+- Po wdrożeniu zgłoś/odśwież https://smartflowpartners.ai/sitemap.xml w Search Console. Zweryfikuj, że docelowe adresy katalogów działają w Cloudflare i nie przekierowują nieprawidłowo. W razie problemu wycofaj na V6.9.2 (eaab6675). Przed rozpoczęciem sprzedaży pozostają wcześniejsze kwestie prawne i test płatnego zakupu (README_V6_8_1.md).

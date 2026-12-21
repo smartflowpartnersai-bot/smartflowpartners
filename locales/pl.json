@@ -404,6 +404,8 @@
     "analytics.settings": "Ustawienia prywatności",
     "analytics.privacy": "Polityka prywatności",
     "analytics.status.accepted": "Analityka włączona.",
-    "analytics.status.rejected": "Analityka wyłączona."
+    "analytics.status.rejected": "Analityka wyłączona.",
+    "home.overview": "Poznaj SmartFlowPartners",
+    "home.explore": "Zobacz więcej"
   }
 }
