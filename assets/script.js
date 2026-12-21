@@ -37,7 +37,7 @@ async function sendLead(payload, button, message) {
   if (button.disabled) return;
 
   button.disabled = true;
-  message.textContent = "Weryfikacja bezpieczeństwa...";
+  message.textContent = t('lead.verify');
   message.style.color = "var(--primary)";
 
   const container = document.createElement("div");
@@ -49,12 +49,12 @@ async function sendLead(payload, button, message) {
 
   try {
     if (!window.turnstile) {
-      throw new Error("Nie udało się załadować zabezpieczenia.");
+      throw new Error(t('lead.unavailable'));
     }
 
     const token = await new Promise((resolve, reject) => {
       timeout = setTimeout(() => {
-        reject(new Error("Upłynął czas weryfikacji."));
+        reject(new Error(t('lead.timeout')));
       }, 120000);
 
       widgetId = window.turnstile.render(container, {
@@ -64,16 +64,16 @@ async function sendLead(payload, button, message) {
         size: "flexible",
         callback: resolve,
         "error-callback": () => {
-          reject(new Error("Błąd weryfikacji bezpieczeństwa."));
+          reject(new Error(t('lead.failed')));
         },
         "expired-callback": () => {
-          reject(new Error("Weryfikacja wygasła."));
+          reject(new Error(t('lead.expired')));
         }
       });
     });
 
     clearTimeout(timeout);
-    message.textContent = "Wysyłanie zgłoszenia...";
+    message.textContent = t('lead.sending');
 
     const response = await fetch("/api/leads", {
       method: "POST",
@@ -89,18 +89,20 @@ async function sendLead(payload, button, message) {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error("Nie udało się wysłać zgłoszenia.");
+      throw new Error(t('lead.sendError'));
     }
 
     message.textContent =
-      "Dziękujemy! Twoje zgłoszenie zostało przyjęte.";
+      t('lead.success');
     message.style.color = "#26804a";
+    // Record a conversion only after server-confirmed success, with no form fields.
+    try { window.SFPAnalytics?.track("generate_lead", payload.source === "Formularz kontaktowy" ? "contact_form" : "solution_wizard"); } catch {}
 
     return true;
 
   } catch (error) {
     message.textContent =
-      error.message + " Spróbuj ponownie.";
+      error.message + " " + t("lead.retry");
     message.style.color = "#b34b4b";
 
     return false;
@@ -397,4 +399,13 @@ document.querySelectorAll('[data-finance-inquiry]').forEach(link => link.addEven
   const inquiry = t('finance.inquiry');
   if (!field.value.includes(inquiry)) field.value = field.value.trim() ? field.value + '\n\n' + inquiry : inquiry;
   form.elements.service.value = 'other';
+}));
+
+// V6.5: prepare an inquiry; the visitor reviews and submits it via the existing secured form.
+document.querySelectorAll('[data-section-inquiry]').forEach(link => link.addEventListener('click', () => {
+  const section = link.dataset.sectionInquiry;
+  const inquiry = t(section + '.inquiry');
+  const field = form.elements.message;
+  if (!field.value.includes(inquiry)) field.value = field.value.trim() ? field.value + '\n\n' + inquiry : inquiry;
+  form.elements.service.value = section === 'academy' ? 'academy' : section.startsWith('beauty.') ? 'beauty' : 'other';
 }));

@@ -1,0 +1,79 @@
+{
+  "terms": {
+    "title": "SmartFlow Academy terms and website rules",
+    "sections": [
+      [
+        "1. Website operator and contact",
+        "The smartflowpartners.ai website and SmartFlow Academy brand are operated by Kinga Lewandowska, a sole trader registered in Poland's CEIDG register, tax ID (NIP) 5882195059, ul. Katalońska 2/1, 81-198 Pogórze, Poland. Product, complaints and privacy contact: kinga.anna.lewandowska@gmail.com, telephone +48 509 088 650. General enquiries may also be sent to smartflowpartnersai@gmail.com."
+      ],
+      [
+        "2. Scope",
+        "The website presents products and services, allows enquiries, and links to the Payhip store. An enquiry is not an order for a paid service; individual services are agreed separately. These rules cover the current e-book and website use, not future courses or subscriptions."
+      ],
+      [
+        "3. Product, purchase and delivery",
+        "AI in Business – 50 Practical Prompts is downloadable digital content: a 24-page PDF in Polish. The English edition is not yet available. The introductory price is PLN 19 including VAT; the planned post-launch price is PLN 29 including VAT. The final price and currency are shown before ordering. Purchases use an external Payhip checkout, with payments processed by Stripe (card or BLIK, subject to availability). No automatic renewal or physical shipment applies.",
+        "Under Payhip's terms, the purchase of a digital content licence is a contract with Payhip Limited (company no. 08386910, 167–169 Great Portland Street, 5th Floor, London W1W 5PF, United Kingdom, contact@payhip.com). SmartFlow Academy is the creator and offers product support. Payhip's licence terms are available at purchase. Once the order is successful, the system provides a download page and emails a download link. Keep your order confirmation and downloaded file.",
+        "You need an internet-connected device, a current browser, a working email address and PDF reader software. Using prompts may require a separate AI tool and its terms; paid AI tool access is not included. Availability of external platforms cannot be guaranteed."
+      ],
+      [
+        "4. Use of content",
+        "The e-book is protected by copyright. You may read it and use its examples and prompts in your work or business, but must not resell, publicly share or distribute the e-book as your own product without permission. This does not restrict statutory exceptions or other legal rights. The material is educational; verify AI outputs independently and do not enter confidential data into AI tools without appropriate safeguards and lawful grounds."
+      ],
+      [
+        "5. Right of withdrawal",
+        "Consumers generally have 14 days from conclusion of the contract to withdraw without giving a reason. For paid digital content supplied without a tangible medium, this right may be lost only under the statutory conditions: supply begins with prior express consent, the consumer has been informed of and acknowledged the loss of the right, and the required confirmation has been provided on a durable medium. Payment alone does not remove this right. Where the right applies, notify Payhip at contact@payhip.com or contact SmartFlow Academy for assistance. You are not required to use the model form or give a reason.",
+        "A valid withdrawal is refunded in accordance with applicable law, generally within 14 days of receipt of the notice, using the appropriate refund method without additional cost to the consumer."
+      ],
+      [
+        "6. Optional model withdrawal form",
+        "To: Payhip Limited, address above, contact@payhip.com; assistance: Kinga Lewandowska, kinga.anna.lewandowska@gmail.com.",
+        "I hereby give notice that I withdraw from my contract for the supply of the following digital content: [title]. Contract date: […]. Order number (if available): […]. Consumer name: […]. Consumer address: […]. Date: […]. Signature (only if submitted on paper): […]."
+      ],
+      [
+        "7. Complaints and conformity",
+        "If access fails, the file is faulty or content does not conform to the contract, contact Payhip or SmartFlow Academy. Provide the product, email used to order, a description of the issue and the order number if available. Do not send card details or passwords. SmartFlow Academy will help resolve the issue; statutory complaints are handled by the relevant contracting party. Consumers may request that digital content be brought into conformity and, where statutory conditions are met, a price reduction or termination. Consumer complaints should receive a response within the statutory 14-day period under applicable Polish law. Your mandatory rights remain unaffected."
+      ],
+      [
+        "8. Other provisions",
+        "Use the site and forms lawfully; do not submit unlawful material or disrupt the service. Mandatory consumer rights and rights extended to eligible sole traders under Polish law remain unaffected. Consumers in Poland may obtain assistance from a local consumer ombudsman, UOKiK or the European Consumer Centre. Changes do not affect rights acquired under previous orders."
+      ]
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": [
+      [
+        "1. Controller",
+        "The controller of data relating to smartflowpartners.ai, enquiries and SmartFlow Academy product support is Kinga Lewandowska, tax ID (NIP) 5882195059, ul. Katalońska 2/1, 81-198 Pogórze, Poland. Contact: kinga.anna.lewandowska@gmail.com, phone +48 509 088 650. Payhip and the payment provider may act as separate controllers for their own services."
+      ],
+      [
+        "2. Data and purposes",
+        "The enquiry form uses your name, email, optional company name, selected topic and message. We process them to respond and take requested pre-contractual steps (GDPR Art. 6(1)(b)) or for our legitimate interest in business communication (Art. 6(1)(f)). Required information is voluntary but necessary to respond through the form. Do not submit sensitive data or client secrets.",
+        "Purchase-related data we receive, such as email, order ID and order status, is used for product support, communication, accounting and complaints under Art. 6(1)(b), (c) or (f), depending on the purpose. Tax and accounting data is processed where required by law. Technical information and logs, such as IP addresses, are used for diagnostics, security and abuse prevention (legitimate interests). Electronic marketing is based on separate consent (Art. 6(1)(a)), which can be withdrawn at any time without affecting prior lawful processing."
+      ],
+      [
+        "3. Recipients and external platforms",
+        "As needed, recipients may include Cloudflare hosting and security (including Turnstile), Make automation, Google email, Payhip, Stripe and, where necessary, accounting and legal advisers and competent authorities. Website enquiries pass through Cloudflare Worker and Make for handling. Purchases occur outside this website; payment data is provided via the external checkout, not on smartflowpartners.ai. Payhip and Stripe describe their own processing in their privacy policies."
+      ],
+      [
+        "4. Transfers outside the EEA",
+        "Technology providers may also process data outside the European Economic Area. Transfers require a basis under GDPR Chapter V, such as an adequacy decision or appropriate safeguards (e.g. standard contractual clauses). Contact the controller for information about the applicable safeguards and a copy."
+      ],
+      [
+        "5. Retention",
+        "Enquiries are kept for the time needed to respond and conduct justified follow-up, no longer than 12 months after the last contact unless they lead to a contract, evidence must be retained or a legal obligation requires longer. Contract, transaction and complaint data are retained for performance, statutory accounting periods and as necessary for establishment or defence of claims. Marketing data is retained until consent is withdrawn or the purpose ends. Security logs are retained as necessary to protect the service and investigate incidents."
+      ],
+      [
+        "6. Cookies and device storage",
+        "This website uses Cloudflare/Turnstile technical security mechanisms and browser local storage for currency preferences if the feature is used. External Payhip checkout and its providers may use their own storage mechanisms. You can manage cookies and local storage using browser settings; disabling necessary mechanisms may interfere with forms or checkout.",
+        "Once Google Analytics 4 is configured and activated, measurement of website traffic and performance relies on optional consent (GDPR Art. 6(1)(a)). The consent choice is stored locally for up to 180 days; you can change it in the footer. If analytics is rejected, the Google tag is not loaded. You may withdraw consent at any time without affecting the lawfulness of processing before withdrawal. On withdrawal, we disable the tag and remove recognised analytics cookies for this site.",
+        "If you agree, we measure page views, e-book checkout clicks, demo opens and successful enquiry submissions. We do not pass names, email addresses or form message contents to GA4. The analytics recipient is Google (depending on the service, Google Ireland Limited and Google group entities); the transfer safeguards described in section 4 may apply. Google may use cookie identifiers, browser and device information, and interaction data. GA cookies are configured for up to 180 days, independently of service-level data retention. User-level GA4 event data is retained for up to 14 months, in line with service configuration. No advertising or remarketing is enabled through this mechanism."
+      ],
+      [
+        "7. Your rights",
+        "Subject to GDPR conditions, you can request access, rectification, erasure, restriction and portability; object to processing based on legitimate interests, including direct marketing; and withdraw consent. Contact the controller or lodge a complaint with the Polish Personal Data Protection Office (uodo.gov.pl). SmartFlowPartners does not make solely automated decisions with legal effects based on the enquiry form; payment and security providers may use their own automated fraud prevention mechanisms."
+      ]
+    ]
+  }
+}

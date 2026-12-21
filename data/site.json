@@ -8,5 +8,10 @@
     "EUR",
     "USD"
   ],
-  "products": []
+  "products": [],
+  "analytics": {
+    "measurementId": "G-LT3RSB30FQ",
+    "consentDays": 180
+  },
+  "searchConsoleVerification": ""
 }

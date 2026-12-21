@@ -1,0 +1,79 @@
+{
+  "terms": {
+    "title": "Regulamin SmartFlow Academy i zasady korzystania z witryny",
+    "sections": [
+      [
+        "1. Operator witryny i kontakt",
+        "Witrynę smartflowpartners.ai i markę SmartFlow Academy prowadzi Kinga Lewandowska, przedsiębiorca wpisany do CEIDG, NIP 5882195059, ul. Katalońska 2/1, 81-198 Pogórze, Polska. Kontakt w sprawach produktów, reklamacji i danych osobowych: kinga.anna.lewandowska@gmail.com, tel. +48 509 088 650. W sprawach ogólnych można również pisać na smartflowpartnersai@gmail.com."
+      ],
+      [
+        "2. Zakres",
+        "Witryna prezentuje produkty i usługi, umożliwia przesłanie zapytania oraz przekierowuje do sklepu Payhip. Samo zapytanie nie stanowi zamówienia odpłatnej usługi; zakres i warunki usług indywidualnych ustalane są odrębnie. Niniejsze zasady dotyczą aktualnego e-booka i korzystania z witryny, a nie przyszłych kursów czy usług abonamentowych."
+      ],
+      [
+        "3. Produkt, zakup i dostawa",
+        "E-book „AI w biznesie – 50 praktycznych promptów” jest treścią cyfrową w formacie PDF (24 strony, język polski), dostarczaną elektronicznie. Wersja angielska nie jest jeszcze dostępna. Cena premierowa wynosi 19 zł brutto; planowana cena po premierze to 29 zł brutto. Ostateczna cena i waluta są widoczne przed złożeniem zamówienia. Zakup odbywa się w zewnętrznym formularzu Payhip; płatność obsługuje Stripe (karta lub BLIK, zależnie od dostępności). Nie ma automatycznego odnowienia ani przesyłki fizycznej.",
+        "Według warunków Payhip zakup licencji na treść cyfrową następuje w ramach umowy z Payhip Limited (nr 08386910, 167–169 Great Portland Street, 5th Floor, London W1W 5PF, Wielka Brytania, contact@payhip.com). SmartFlow Academy jest twórcą i zapewnia kontakt dotyczący produktu. Warunki licencji Payhip są dostępne przy zakupie. Po skutecznym zamówieniu system udostępnia stronę pobrania i przesyła link e-mailem. Zachowaj potwierdzenie zamówienia i pobrany plik.",
+        "Do korzystania potrzebne są urządzenie z dostępem do internetu, aktualna przeglądarka, działający e-mail oraz oprogramowanie do odczytu PDF. Korzystanie z promptów może wymagać odrębnego narzędzia AI i jego regulaminu; dostęp do płatnych narzędzi AI nie jest częścią ceny e-booka. Nie zapewniamy nieprzerwanej dostępności platformy zewnętrznej."
+      ],
+      [
+        "4. Korzystanie z treści",
+        "E-book jest chroniony prawem autorskim. Nabywca może czytać go i wykorzystywać zawarte w nim przykłady i prompty w swojej pracy oraz działalności; bez zezwolenia nie wolno odsprzedawać, publicznie udostępniać ani rozpowszechniać e-booka jako własnego produktu. Nie ogranicza to dozwolonego użytku ani innych uprawnień wynikających z prawa. Materiał ma charakter edukacyjny. Wyniki AI wymagają samodzielnej weryfikacji; nie należy wprowadzać do narzędzi AI danych poufnych bez odpowiednich podstaw i zabezpieczeń."
+      ],
+      [
+        "5. Prawo odstąpienia od umowy",
+        "Konsument co do zasady ma 14 dni od zawarcia umowy na odstąpienie bez podania przyczyny. W przypadku odpłatnej treści cyfrowej bez materialnego nośnika prawo to może wygasnąć zgodnie z ustawą, gdy dostarczanie rozpoczęło się za uprzednią wyraźną zgodą konsumenta, który został poinformowany o utracie prawa i przyjął to do wiadomości, a wymagane potwierdzenie zostało przekazane na trwałym nośniku. Sama płatność nie pozbawia prawa odstąpienia. Jeżeli prawo przysługuje, oświadczenie można złożyć do Payhip (contact@payhip.com) lub za pośrednictwem kontaktu SmartFlow Academy, który pomoże w obsłudze zgłoszenia. Nie trzeba używać wzoru ani uzasadniać decyzji.",
+        "W przypadku skutecznego odstąpienia zwrot następuje zgodnie z prawem, co do zasady w ciągu 14 dni od otrzymania oświadczenia, przy użyciu odpowiedniego sposobu zwrotu płatności bez dodatkowych kosztów dla konsumenta."
+      ],
+      [
+        "6. Wzór oświadczenia o odstąpieniu (opcjonalny)",
+        "Adresat: Payhip Limited, adres jak wyżej, contact@payhip.com; pomoc: Kinga Lewandowska, kinga.anna.lewandowska@gmail.com.",
+        "Niniejszym informuję o odstąpieniu od umowy dotyczącej dostarczenia treści cyfrowej: [tytuł]. Data zawarcia umowy: […]. Numer zamówienia (jeśli dostępny): […]. Imię i nazwisko: […]. Adres konsumenta: […]. Data: […]. Podpis (tylko w przypadku wersji papierowej): […]."
+      ],
+      [
+        "7. Reklamacje i zgodność treści z umową",
+        "W razie braku dostępu, wad pliku lub niezgodności treści z umową skontaktuj się z Payhip lub SmartFlow Academy. Wskaż produkt, e-mail użyty przy zakupie, opis problemu oraz – jeśli jest dostępny – numer zamówienia. Nie przesyłaj danych karty ani haseł. SmartFlow Academy pomoże w wyjaśnieniu problemu, a ustawowe reklamacje zostaną obsłużone przez właściwą stronę umowy. Konsument może żądać doprowadzenia treści do zgodności, a w ustawowych przypadkach obniżenia ceny lub odstąpienia. Odpowiedź na reklamację konsumenta powinna nastąpić w ustawowym terminie 14 dni. Nie ograniczamy przysługujących Ci praw."
+      ],
+      [
+        "8. Pozostałe postanowienia",
+        "Z witryny i formularza należy korzystać zgodnie z prawem; nie wolno przesyłać treści bezprawnych ani zakłócać działania serwisu. Prawa konsumenta oraz przedsiębiorcy korzystającego z ochrony konsumenckiej na mocy polskiego prawa pozostają nienaruszone w zakresie przewidzianym przepisami. Konsument z Polski może zwrócić się o informacje do rzecznika konsumentów, UOKiK lub Europejskiego Centrum Konsumenckiego. Zmiany zasad nie naruszają praw nabytych przy wcześniejszych zamówieniach."
+      ]
+    ]
+  },
+  "privacy": {
+    "title": "Polityka prywatności",
+    "sections": [
+      [
+        "1. Administrator",
+        "Administratorem danych związanych z witryną smartflowpartners.ai, kontaktem i obsługą produktów SmartFlow Academy jest Kinga Lewandowska, NIP 5882195059, ul. Katalońska 2/1, 81-198 Pogórze, Polska. Kontakt: kinga.anna.lewandowska@gmail.com, tel. +48 509 088 650. Payhip i operator płatności mogą być odrębnymi administratorami danych w zakresie własnych usług."
+      ],
+      [
+        "2. Dane i cele przetwarzania",
+        "Formularz zapytania przetwarza imię, e-mail, opcjonalną nazwę firmy, wybrany temat oraz treść wiadomości. Używamy ich do odpowiedzi i działań przed zawarciem umowy na Twoje żądanie (art. 6 ust. 1 lit. b RODO) lub w naszym uzasadnionym interesie prowadzenia kontaktu biznesowego (lit. f). Podanie wymaganych danych jest dobrowolne, ale niezbędne do obsłużenia formularza; nie przesyłaj danych wrażliwych ani tajemnic klientów.",
+        "Dane otrzymane w związku z zakupem, np. e-mail, identyfikator i status zamówienia, wykorzystujemy do obsługi produktu, kontaktu, rozliczeń oraz reklamacji: art. 6 ust. 1 lit. b, c lub f RODO zależnie od celu. Dane niezbędne do obowiązków podatkowych i księgowych przetwarzamy na podstawie obowiązku prawnego. Logi i informacje techniczne, np. adres IP, służą bezpieczeństwu, diagnostyce i ochronie przed nadużyciami (lit. f). Marketing elektroniczny prowadzimy wyłącznie w zakresie udzielonej odrębnej zgody (lit. a); zgodę można wycofać w każdej chwili bez wpływu na wcześniejsze działania."
+      ],
+      [
+        "3. Odbiorcy i platformy zewnętrzne",
+        "W zakresie potrzebnym do świadczenia usług dane mogą otrzymywać dostawcy hostingu i bezpieczeństwa Cloudflare (w tym Turnstile), automatyzacji Make, poczty Google, platformy Payhip, płatności Stripe oraz – jeśli jest to niezbędne – księgowości, doradztwa prawnego i właściwe organy. Formularz witryny przechodzi przez Cloudflare Worker i Make do obsługi zapytań. Zakup odbywa się poza witryną; dane płatnicze podajesz w zewnętrznym formularzu, a nie na smartflowpartners.ai. Zasady przetwarzania danych przez Payhip i Stripe opisują ich własne polityki prywatności."
+      ],
+      [
+        "4. Przekazywanie danych poza EOG",
+        "Dostawcy technologii mogą przetwarzać dane również poza Europejskim Obszarem Gospodarczym. Przekazania wymagają podstaw przewidzianych w rozdziale V RODO, takich jak decyzja stwierdzająca odpowiedni stopień ochrony lub odpowiednie zabezpieczenia (np. standardowe klauzule umowne). Informację o właściwych zabezpieczeniach i ich kopię można uzyskać, kontaktując się z administratorem."
+      ],
+      [
+        "5. Przechowywanie",
+        "Zapytania przechowujemy przez czas potrzebny do obsługi i dalszych uzasadnionych kontaktów, nie dłużej niż 12 miesięcy od ostatniego kontaktu, chyba że prowadzą do umowy, konieczne jest zachowanie dowodu lub obowiązek prawny wymaga dłuższego okresu. Dane umów, transakcji i reklamacji przechowujemy na czas wykonania umowy, wymagany prawem okres rozliczeń i w zakresie potrzebnym do dochodzenia lub obrony roszczeń. Dane marketingowe przechowujemy do wycofania zgody albo zakończenia celu. Logi bezpieczeństwa zachowujemy przez okres konieczny do zapewnienia bezpieczeństwa i wyjaśnienia incydentów."
+      ],
+      [
+        "6. Pliki cookies i pamięć urządzenia",
+        "Witryna korzysta z technicznych mechanizmów bezpieczeństwa Cloudflare/Turnstile oraz pamięci lokalnej przeglądarki do zachowania preferencji waluty, jeśli funkcja jest używana. Zewnętrzny sklep Payhip i jego dostawcy mogą stosować własne mechanizmy przechowywania informacji. Ustawieniami przeglądarki możesz zarządzać cookies i pamięcią lokalną; wyłączenie niezbędnych mechanizmów może utrudnić działanie formularza i zakup.",
+        "Po aktywowaniu konfiguracji Google Analytics 4 analityka ruchu i skuteczności strony działa wyłącznie na podstawie dobrowolnej zgody (art. 6 ust. 1 lit. a RODO). Wybór w banerze jest przechowywany lokalnie do 180 dni; ustawienia możesz zmienić w stopce. Po odrzuceniu analityki tag Google nie jest ładowany. Zgoda może zostać cofnięta w dowolnym momencie, bez wpływu na zgodność wcześniejszego przetwarzania. W razie cofnięcia zgody wyłączamy tag i usuwamy rozpoznane cookies analityczne tej witryny.",
+        "Jeśli wyrazisz zgodę, mierzymy m.in. odsłony, kliknięcia zakupu e-booka, otwarcia demo i skuteczne wysłanie zapytania. Nie przekazujemy do GA4 imion, adresów e-mail ani treści formularzy. Odbiorcą danych analitycznych jest Google (w zależności od usługi Google Ireland Limited i podmioty z grupy Google); mogą obowiązywać mechanizmy transferu opisane w sekcji 4. Google może używać identyfikatorów cookies, informacji o urządzeniu i przeglądarce oraz danych o interakcji. Cookies GA są konfigurowane do 180 dni, niezależnie od ustawień przechowywania danych w usłudze. Dane zdarzeń na poziomie użytkownika w GA4 są przechowywane do 14 miesięcy, zgodnie z konfiguracją usługi. Nie uruchamiamy reklam ani remarketingu w ramach tego mechanizmu."
+      ],
+      [
+        "7. Twoje prawa",
+        "W granicach RODO przysługuje Ci prawo dostępu, sprostowania, usunięcia, ograniczenia i przenoszenia danych, sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie (w tym marketingu bezpośredniego) oraz cofnięcia zgody. Możesz skontaktować się w tych sprawach z administratorem i wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl). SmartFlowPartners nie podejmuje decyzji wywołujących skutki prawne wyłącznie automatycznie na podstawie formularza; operatorzy płatności i zabezpieczeń mogą stosować własne automatyczne mechanizmy prewencji nadużyć."
+      ]
+    ]
+  }
+}

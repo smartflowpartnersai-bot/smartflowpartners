@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('assets/analytics.js','utf8');
+function boot({id='G-ABC123DEF4',stored=null,hostname='smartflowpartners.ai',protocol='https:'}={}){
+ const children=[],handlers={},nodes={};const location={protocol,hostname,origin:protocol+'//'+hostname,pathname:'/pl/',search:'?email=private@example.invalid',reload(){this.reloaded=true}};
+ for(const n of ['sfpConsent','sfpPrivacySettings','sfpConsentStatus','sfpAcceptAnalytics','sfpRejectAnalytics'])nodes[n]={hidden:true,addEventListener(e,fn){this[e]=fn},focus(){}};
+ nodes['sfp-config']={textContent:JSON.stringify({domain:'https://smartflowpartners.ai',analytics:{measurementId:id,consentDays:180}})};
+ nodes['sfp-i18n']={textContent:JSON.stringify({'analytics.status.accepted':'accepted','analytics.status.rejected':'rejected'})};
+ const document={cookie:'',getElementById(n){return nodes[n]},head:{appendChild(n){children.push(n)}},createElement(){return {}},addEventListener(e,fn){handlers[e]=fn}};
+ const localStorage={getItem(){return stored},setItem(k,v){stored=v}};
+ const window={};vm.runInNewContext(source,{window,document,location,localStorage,URL,Date,JSON,Number,console});
+ return {window,children,nodes,location,stored:()=>stored};
+}
+let noId=boot({id:''}); assert.equal(noId.children.length,0); assert.equal(noId.nodes.sfpPrivacySettings.hidden,true);
+let staging=boot({hostname:'example.workers.dev'});assert.equal(staging.children.length,0);
+let a=boot();assert.equal(a.children.length,0);assert.equal(a.nodes.sfpConsent.hidden,false);
+a.window.SFPAnalytics.track('generate_lead','contact_form');assert.equal(a.window.dataLayer,undefined);
+a.nodes.sfpRejectAnalytics.click();assert.equal(a.children.length,0);assert.equal(a.nodes.sfpConsent.hidden,true);
+let rejected=boot({stored:a.stored()});assert.equal(rejected.children.length,0);assert.equal(rejected.nodes.sfpConsent.hidden,true);
+rejected.nodes.sfpPrivacySettings.click();assert.equal(rejected.nodes.sfpConsent.hidden,false);
+rejected.nodes.sfpAcceptAnalytics.click();assert.equal(rejected.children.length,1);
+assert.ok(rejected.children[0].src.includes('G-ABC123DEF4'));assert.equal(rejected.window.dataLayer[0][2].analytics_storage,'denied');assert.equal(rejected.window.dataLayer[1][2].analytics_storage,'granted');
+rejected.window.SFPAnalytics.track('generate_lead','contact_form');
+rejected.window.SFPAnalytics.track('ebook_checkout_click');
+rejected.window.SFPAnalytics.track('finance_demo_open');
+let events=Array.from(rejected.window.dataLayer,x=>Array.from(x));
+assert.deepEqual(events.filter(x=>x[0]==='event').map(x=>x[1]),['page_view','generate_lead','ebook_checkout_click','finance_demo_open']);
+assert.ok(!JSON.stringify(events).includes('private@example.invalid'));assert.ok(!JSON.stringify(events).includes('purchase'));
+let restored=boot({stored:rejected.stored()});assert.equal(restored.children.length,1);
+restored.nodes.sfpRejectAnalytics.click();assert.equal(restored.location.reloaded,true);
+let after=boot({stored:restored.stored()});assert.equal(after.children.length,0);
+console.log('PASS: empty ID, staging block, default no network, reject, opt-in, allowed events, sanitized URL, saved consent and revocation');
