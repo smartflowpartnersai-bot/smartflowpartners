@@ -18,6 +18,7 @@ const pages={
   uslugi:{pl:'uslugi',en:'services',label:'html.005',desc:'html.032'},
   branze:{pl:'branze',en:'industries',label:'industries.nav',desc:'industries.intro'},
   academy:{pl:'academy',en:'academy',label:'academy.nav',desc:'academy.intro'},
+  focus:{pl:'focus',en:'focus',label:'focus.title',desc:'focus.desc'},
   proces:{pl:'proces',en:'process',label:'html.006',desc:'html.058'},
   onas:{pl:'o-nas',en:'about',label:'html.076',desc:'html.078'},
   kontakt:{pl:'kontakt',en:'contact',label:'html.008',desc:'html.087'}
@@ -47,10 +48,11 @@ const verification=cfg.searchConsoleVerification?'<meta name="google-site-verifi
 const template=read('src/index.template.html');
 const main=template.match(/<main>([\s\S]*?)<\/main>/)[1];
 const blocks=Object.fromEntries([...main.matchAll(/<section\b[^>]*?\bid="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)].map(m=>[m[1],m[0]]));
-if(Object.keys(blocks).length!==10 || !Object.keys(pages).every(id=>blocks[id]) || !blocks.beauty)throw Error('Missing main section');
+if(Object.keys(blocks).length!==11 || !Object.keys(pages).every(id=>blocks[id]) || !blocks.beauty)throw Error('Missing main section');
 const sectionTargets={...Object.fromEntries(Object.keys(pages).map(id=>[id,id])),beauty:'branze','finance-control':'produkty'};
 const homeCards=['produkty','uslugi','branze','academy','portfolio','onas'];
-const homeSummary=`<section class="section home-overview"><div class="container"><h2>@@home.overview@@</h2><div class="home-card-grid">${homeCards.map(id=>`<a class="home-card" href="#${id}"><h3>@@${pages[id].label}@@</h3><p>@@${pages[id].desc}@@</p><span class="text-link">@@home.explore@@ ↗</span></a>`).join('')}</div><div class="home-contact"><div><h2>@@html.087@@</h2><p>@@html.088@@</p></div><a class="button" href="#kontakt">@@html.008@@ ↗</a></div></div></section>`;
+const homeFocus=`<article class="focus-home"><img src="@@BASE@@assets/focus-hero.webp" alt="" width="1440" height="810" loading="lazy"><div class="focus-home-copy"><div class="eyebrow">@@focus.eyebrow@@</div><h2>@@focus.home.title@@</h2><p>@@focus.home.desc@@</p><a class="button" href="#focus">@@focus.home.cta@@ ↗</a></div></article>`;
+const homeSummary=`<section class="section home-overview"><div class="container"><h2>@@home.overview@@</h2><div class="home-card-grid">${homeCards.map(id=>`<a class="home-card" href="#${id}"><h3>@@${pages[id].label}@@</h3><p>@@${pages[id].desc}@@</p><span class="text-link">@@home.explore@@ ↗</span></a>`).join('')}</div>${homeFocus}<div class="home-contact"><div><h2>@@html.087@@</h2><p>@@html.088@@</p></div><a class="button" href="#kontakt">@@html.008@@ ↗</a></div></div></section>`;
 for(const l of locales){
   const missing=Object.keys(base).filter(k=>typeof l.messages[k]!=='string'||!l.messages[k].trim());if(missing.length)throw Error(`${l.code}: missing translations ${missing.join(', ')}`);
   const dir=path.join(out,l.code);fs.mkdirSync(dir,{recursive:true});
@@ -82,7 +84,7 @@ for(const l of locales){
     pageTemplate=pageTemplate.replace(/(<nav class="nav-links"[^>]*>)([\s\S]*?)(<\/nav>)/,(_,a,nav,c)=>a+nav.replace(/<a\b[^>]*>/g,tag=>tag.includes('href="'+linkTo(id)+'"')?tag.replace('<a ','<a aria-current="page" '):tag)+c);
     const oldRoutes=Object.fromEntries(Object.entries(sectionTargets).filter(([a])=>a!=='start').map(([a,target])=>[a,linkTo(target,a===target?'':'#'+a)]));
     const legacy=id==='start'?'<script>(()=>{const routes='+safeJson(oldRoutes)+';const key=location.hash.slice(1);if(Object.hasOwn(routes,key))location.replace(routes[key]);})();</script>':'';
-    const vals={LANG:l.locale,BASE:rel('assets').replace(/assets$/,''),SEO:seo(l,id)+'\n'+structuredData(l,id)+'\n'+verification+legacy,EMAIL:esc(cfg.email),CONFIG:safeJson({...cfg,locale:l.locale,page:id}),MESSAGES:safeJson(l.messages),LANG_LINKS:locales.map(o=>`<a href="${esc(rel(relativePage(o,id)))}" lang="${esc(o.locale)}" ${o.code===l.code?'aria-current="page"':''}>${esc(o.label)}</a>`).join('')};
+    const vals={FOCUS_CHANNEL:esc(cfg.focus.channel),FOCUS_GOLDEN:esc(cfg.focus.golden),FOCUS_NEURAL:esc(cfg.focus.neural),FOCUS_SHORTS:esc(cfg.focus.shorts),LANG:l.locale,BASE:rel('assets').replace(/assets$/,''),SEO:seo(l,id)+'\n'+structuredData(l,id)+'\n'+verification+legacy,EMAIL:esc(cfg.email),CONFIG:safeJson({...cfg,locale:l.locale,page:id}),MESSAGES:safeJson(l.messages),LANG_LINKS:locales.map(o=>`<a href="${esc(rel(relativePage(o,id)))}" lang="${esc(o.locale)}" ${o.code===l.code?'aria-current="page"':''}>${esc(o.label)}</a>`).join('')};
     const html=pageTemplate.replace(/@@([\w.]+)@@/g,(_,k)=>{if(k in vals)return vals[k];if(k in l.messages)return esc(l.messages[k]);throw Error('Unknown template key '+k);});
     const dest=path.join(out,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
   }

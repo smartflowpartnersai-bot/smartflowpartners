@@ -1106,3 +1106,41 @@ footer{background:#211c28}
 .solution-launcher{background:linear-gradient(120deg,#302638,#403242)}
 .solution-backdrop{background:#211c28d9}
 @media(max-width:1390px){.nav-links{background:#292330}}
+
+/* V7.2 — SmartFlow Focus: creative sub-brand, without third-party embeds. */
+.focus-home{position:relative;isolation:isolate;overflow:hidden;margin-top:30px;min-height:290px;display:flex;align-items:center;background:#17151a;color:var(--ivory);border:1px solid #d9b67740;border-radius:12px}
+.focus-home>img,.focus-hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.focus-home:after,.focus-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(26,22,29,.99) 0%,rgba(26,22,29,.94) 41%,rgba(26,22,29,.12) 100%)}
+.focus-home-copy{max-width:620px;padding:34px 42px}
+.focus-home .eyebrow,.focus-hero .eyebrow{color:var(--gold-light)}
+.focus-home h2{color:#fff7e8;margin:10px 0 12px;font-size:clamp(1.7rem,3vw,2.4rem)}
+.focus-home p{color:#e5ded4;margin:0 0 22px}
+.focus-page{padding-top:48px}
+.focus-hero{position:relative;isolation:isolate;overflow:hidden;background:#17151a;border-radius:16px;border:1px solid #d9b67740;color:var(--ivory);min-height:390px;display:flex;align-items:center}
+.focus-hero-copy{padding:42px 52px;margin:0;max-width:720px}
+.focus-hero .focus-hero-copy h1{color:#fff8e9;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;margin:16px 0 12px}
+.focus-hero .focus-tagline{font-size:clamp(1.05rem,2.2vw,1.42rem);color:var(--gold-light);font-weight:550;margin:0 0 16px}
+.focus-hero .focus-hero-copy p:not(.focus-tagline){color:#e3dcd1;max-width:560px;margin:0 0 24px}
+.focus-sessions{padding-top:50px}
+.focus-sessions .section-heading{margin-bottom:25px}
+.focus-sessions .section-heading h2{font-size:clamp(1.8rem,3vw,2.65rem)}
+.focus-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.focus-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px #4e391309;display:flex;flex-direction:column}
+.focus-thumb,.focus-short-thumb{position:relative;display:block;overflow:hidden;background:#17151a}
+.focus-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.focus-play{position:absolute;bottom:15px;right:15px;width:42px;height:42px;padding-left:3px;display:grid;place-items:center;border:1px solid #f1d59c99;border-radius:50%;background:#1b1719e8;color:var(--gold-light);font-size:16px;box-shadow:0 3px 15px #0005}
+.focus-thumb:hover .focus-play,.focus-short-thumb:hover .focus-play{background:var(--gold-light);color:#201910}
+.focus-card-copy{padding:24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.focus-card-copy h3,.focus-short h3{margin:8px 0 10px;font-size:clamp(1.25rem,2.5vw,1.75rem);letter-spacing:-.03em;line-height:1.25}
+.focus-card-copy p,.focus-short p{color:var(--muted);margin:0 0 18px}
+.focus-card-copy .text-link{margin-top:auto}
+.focus-short{margin-top:24px;display:grid;align-items:center;grid-template-columns:156px minmax(0,1fr);gap:30px;padding:22px 30px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.focus-short-thumb{border-radius:8px}
+.focus-short-thumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.focus-short-thumb .focus-play{width:34px;height:34px;bottom:10px;right:10px;font-size:13px}
+.focus-short-copy{max-width:630px}
+.focus-note{font-size:.82rem;line-height:1.65;color:var(--muted);margin:20px 0 0}
+.focus-note+.focus-note{margin-top:8px}
+@media(min-width:1391px){.nav-links{gap:12px}.nav{gap:16px}}
+@media(max-width:760px){.focus-home,.focus-hero{min-height:0}.focus-home:after,.focus-hero:after{background:linear-gradient(90deg,rgba(26,22,29,.96),rgba(26,22,29,.74))}.focus-home-copy,.focus-hero-copy{padding:28px 22px}.focus-home .button,.focus-hero .button{width:100%;text-align:center;white-space:normal}.focus-page{padding-top:24px}.focus-sessions{padding-top:34px}.focus-card-grid{grid-template-columns:1fr;gap:15px}.focus-card-copy{padding:20px}.focus-short{grid-template-columns:115px minmax(0,1fr);gap:16px;padding:16px}.focus-short .button{white-space:normal;min-height:44px;padding:8px 12px;text-align:center}.focus-short h3{font-size:1.15rem}.focus-short p{font-size:.9rem}}
+@media(max-width:380px){.focus-short{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px}}

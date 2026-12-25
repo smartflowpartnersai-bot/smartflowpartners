@@ -13,5 +13,11 @@
     "measurementId": "G-LT3RSB30FQ",
     "consentDays": 180
   },
-  "searchConsoleVerification": ""
+  "searchConsoleVerification": "",
+  "focus": {
+    "channel": "https://www.youtube.com/@SmartflowFocus",
+    "golden": "https://youtu.be/qzecLELBOoM",
+    "neural": "https://youtu.be/zSMRx_QI1ew",
+    "shorts": "https://www.youtube.com/@SmartflowFocus/shorts"
+  }
 }

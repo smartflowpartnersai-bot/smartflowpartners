@@ -9,7 +9,7 @@ const {pathToFileURL}=require('node:url');
  await context.route('https://**',route=>route.abort()); // local-only, no calls to Google, Payhip or Turnstile
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const url=(s)=>pathToFileURL(path.resolve(__dirname,'../dist',s)).href;
- const routes=['pl/index.html','pl/produkty/index.html','pl/portfolio/index.html','pl/uslugi/index.html','pl/branze/index.html','pl/academy/index.html','pl/proces/index.html','pl/o-nas/index.html','pl/kontakt/index.html','en/index.html','en/products/index.html','en/portfolio/index.html','en/services/index.html','en/industries/index.html','en/academy/index.html','en/process/index.html','en/about/index.html','en/contact/index.html'];
+ const routes=['pl/index.html','pl/produkty/index.html','pl/portfolio/index.html','pl/uslugi/index.html','pl/branze/index.html','pl/academy/index.html','pl/focus/index.html','pl/proces/index.html','pl/o-nas/index.html','pl/kontakt/index.html','en/index.html','en/products/index.html','en/portfolio/index.html','en/services/index.html','en/industries/index.html','en/academy/index.html','en/focus/index.html','en/process/index.html','en/about/index.html','en/contact/index.html'];
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});
   for(const r of routes){
@@ -38,6 +38,6 @@ const {pathToFileURL}=require('node:url');
  if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/products.png'});
  await page.setViewportSize({width:390,height:844});if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/mobile.png'});
  assert.deepEqual(errors,[]);
- console.log('PASS: 18 pages at desktop/mobile, no horizontal overflow or JS errors, mobile menu, cross-page inquiry, language switch, wizard, legacy anchors');
+ console.log('PASS: 20 pages at desktop/mobile, no horizontal overflow or JS errors, mobile menu, cross-page inquiry, language switch, wizard, legacy anchors');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

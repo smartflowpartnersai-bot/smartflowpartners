@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');
-const routes={pl:['','produkty','portfolio','uslugi','branze','academy','proces','o-nas','kontakt'],en:['','products','portfolio','services','industries','academy','process','about','contact']};
+const routes={pl:['','produkty','portfolio','uslugi','branze','academy','focus','proces','o-nas','kontakt'],en:['','products','portfolio','services','industries','academy','focus','process','about','contact']};
 const dist=path.resolve(__dirname,'../dist');
 let count=0;
 for(const [lang,pages] of Object.entries(routes))for(const page of pages){
